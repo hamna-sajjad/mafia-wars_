@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MafiaWars.vcxproj" Id="dd30828e-ee77-4525-afc6-7d53e12f18cf" />
+</Solution>
