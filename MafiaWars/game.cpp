@@ -65,3 +65,45 @@ int choosePlayer(
         cout << "Invalid selection! Try again.\n";
     }
 }
+// Check which team wins
+int checkWinner(Player* players, int n)
+{
+    int mafiaAlive = countAliveRole(players, n, MAFIA);
+    int townAlive = 0;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (players[i].alive && players[i].role != MAFIA)
+        {
+            townAlive++;
+        }
+    }
+
+    if (mafiaAlive == 0)
+    {
+        return 2;
+    }
+
+    if (mafiaAlive >= townAlive)
+    {
+        return 1;
+    }
+
+    return 0;
+}
+
+// Save game history
+void saveHistory(string result, int round)
+{
+    ofstream file("mafia_history.txt", ios::app);
+
+    if (file.is_open())
+    {
+        file << "Mafia Wars Game\n";
+        file << "Rounds Played: " << round << endl;
+        file << "Winner: " << result << endl;
+        file << "--------------------------\n";
+
+        file.close();
+    }
+}
