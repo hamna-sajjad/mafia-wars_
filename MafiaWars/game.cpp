@@ -140,23 +140,28 @@ void runNightPhase(Player* players, int n)
     }
 
     // Detective turn
-    if (countAliveRole(players, n, DETECTIVE) > 0)
+    for (int i = 0; i < n; i++)
     {
-        cout << "\nDetective Turn\n";
-
-        int investigated = choosePlayer(
-            players, n,
-            "Enter player number to investigate: ",
-            -1, false
-        );
-
-        if (investigated != -1)
+        if (players[i].alive && players[i].role == DETECTIVE)
         {
-            cout << "\nInvestigation Result: Player "
-                << players[investigated].id
-                << " is "
-                << roleName(players[investigated].role)
-                << endl;
+            cout << "\nDetective Turn\n";
+
+            int investigated = choosePlayer(
+                players, n,
+                "Enter player number to investigate: ",
+                players[i].id, false
+            );
+
+            if (investigated != -1)
+            {
+                cout << "\nInvestigation Result: Player "
+                    << players[investigated].id
+                    << " is "
+                    << roleName(players[investigated].role)
+                    << endl;
+            }
+
+            break;
         }
     }
 
