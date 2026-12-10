@@ -68,8 +68,11 @@ void assignRoles(Player* players, int n, int mafiaCount)
         players[order[i]].role = MAFIA;
     }
 
-    players[order[mafiaCount]].role = DOCTOR;
-    players[order[mafiaCount + 1]].role = DETECTIVE;
+    if (mafiaCount + 1 < n)
+    {
+        players[order[mafiaCount]].role = DOCTOR;
+        players[order[mafiaCount + 1]].role = DETECTIVE;
+    }
 
     delete[] order;
 }
@@ -132,5 +135,5 @@ void displayAlivePlayers(Player* players, int n)
         {
             cout << "Player " << players[i].id << endl;
         }
-    }
+     }
 }
