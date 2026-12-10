@@ -107,3 +107,74 @@ void saveHistory(string result, int round)
         file.close();
     }
 }
+// Night phase function
+void runNightPhase(Player* players, int n)
+{
+    cout << "\n========== NIGHT PHASE ==========\n";
+
+    int mafiaTarget = -1;
+    int doctorTarget = -1;
+
+    // Mafia turn
+    if (countAliveRole(players, n, MAFIA) > 0)
+    {
+        cout << "\nMafia Turn\n";
+
+        mafiaTarget = choosePlayer(
+            players, n,
+            "Enter player number to attack: ",
+            -1, true
+        );
+    }
+
+    // Doctor turn
+    if (countAliveRole(players, n, DOCTOR) > 0)
+    {
+        cout << "\nDoctor Turn\n";
+
+        doctorTarget = choosePlayer(
+            players, n,
+            "Enter player number to protect: ",
+            -1, false
+        );
+    }
+
+    // Detective turn
+    if (countAliveRole(players, n, DETECTIVE) > 0)
+    {
+        cout << "\nDetective Turn\n";
+
+        int investigated = choosePlayer(
+            players, n,
+            "Enter player number to investigate: ",
+            -1, false
+        );
+
+        if (investigated != -1)
+        {
+            cout << "\nInvestigation Result: Player "
+                << players[investigated].id
+                << " is "
+                << roleName(players[investigated].role)
+                << endl;
+        }
+    }
+
+    // Resolve Mafia attack
+    if (mafiaTarget != -1)
+    {
+        if (mafiaTarget == doctorTarget)
+        {
+            cout << "\nDoctor saved Player "
+                << players[mafiaTarget].id << "!\n";
+        }
+        else
+        {
+            players[mafiaTarget].alive = false;
+
+            cout << "\nPlayer "
+                << players[mafiaTarget].id
+                << " was eliminated.\n";
+        }
+    }
+}
